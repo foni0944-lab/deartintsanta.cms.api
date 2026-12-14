@@ -1,0 +1,1 @@
+INSERT INTO public.deartintsanta_users (id, email, full_name, role, created_at, updated_at) VALUES ('f9339fd1-9ac7-4f86-89d1-4fbe91e08c42', 'tintsanta@naver.com', 'Admin', '관리자', '2026-07-21 06:16:08.975312+00', '2026-07-21 06:16:08.975312+00');
