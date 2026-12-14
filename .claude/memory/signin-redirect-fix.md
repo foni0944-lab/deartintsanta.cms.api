@@ -53,3 +53,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 ## 수정된 파일
 - `src/app/sign/in/actions.ts`
 - `src/app/sign/in/page.tsx`
+
+## 추가: 미들웨어가 서버 액션 POST를 리다이렉트하면 Vercel에서 실패 (2026-12-14)
+
+`src/middleware.ts`의 "로그인 상태에서 `/sign/in` → `/users`" 리다이렉트는 **GET에만** 적용한다 (`request.method === 'GET'`).
+
+**Why:** 쿠키가 있는 상태에서 로그인 서버 액션(`POST /sign/in`)이 `/users`로 리다이렉트되면, Next 14.2가 액션을 다른 라우트로 내부 fetch 포워딩하다 Vercel에서 `failed to forward action response [TypeError: fetch failed]`로 실패한다. 화면에는 catch 문구 "일시적인 오류가 발생했습니다"만 보인다.
+
+**How to apply:** 미들웨어에 페이지 이동용 리다이렉트를 추가할 때 서버 액션 POST가 걸리지 않게 메서드를 확인한다. 로그 경로가 `/sign/in`이 아니라 리다이렉트 대상(`/users`)으로 찍히는 것이 단서.

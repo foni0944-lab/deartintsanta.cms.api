@@ -11,3 +11,4 @@
 - [posts 스키마 v2 (패션 이미지 전용)](project_posts_schema_v2.md) — title/slug/tags 제거, images[] 중심 구조, Server Action 업로드 패턴 (admin client로 RLS 우회)
 - [로그인 리다이렉트 버그 수정](signin-redirect-fix.md) — Next.js 14 programmatic Server Action 호출 시 redirect() 무시 문제, 올바른 패턴 (success 반환 + router.replace)
 - [인스타그램 연동 동기화 아키텍처](instagram-sync-architecture.md) — @tintsanta 게시물 주기 동기화+DB 캐싱 설계 (구현 예정), Vercel Cron 하루 1회 + 수동 버튼, 토큰 자동 갱신, classic Instagram Graph API 경로 확인 완료
+- [Supabase 새 프로젝트 전환](project_supabase_new_project.md) — sagtmqpozbchwamesncg, deartintsanta_* 테이블, GRANT 필수(42501), 새 API 키, Vercel 환경변수·미해결 항목
