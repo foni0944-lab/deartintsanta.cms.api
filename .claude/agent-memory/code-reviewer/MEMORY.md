@@ -1,0 +1,3 @@
+- [statkit.cms.api scaffold context](project_scaffold_context.md) — 스캐폴드 아키텍처 결정 사항, 알려진 기술 부채, 스택 확정 내역 (초기 커밋 기준 2026-07-18)
+- [보안 패턴 및 알려진 이슈](project_security_patterns.md) — mock-auth 구조, gitignore 필수 항목, DB 스키마 특이사항, 기술 부채 목록 (2026-07-21 첫 전체 리뷰)
+- [RichEditor 폰트 로딩 방식](richeditor_font_loading.md) — 웹폰트 추가 시 CDN보다 self-host(@font-face)를 우선 검토해야 하는 이유 (2026-07-23 리뷰)
