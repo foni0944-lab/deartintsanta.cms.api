@@ -249,3 +249,30 @@ on conflict (id) do nothing;
 -- (선택) 최초 관리자 승격 — 가입 후 이메일을 바꿔서 실행
 -- ------------------------------------------------------------
 -- update public.deartintsanta_users set role = '관리자' where email = 'you@example.com';
+
+
+-- ------------------------------------------------------------
+-- 7. 테이블 권한 (GRANT)
+--    새 Supabase 프로젝트는 SQL로 만든 테이블에 API 롤 권한을 자동 부여하지 않는다.
+--    RLS는 "행" 접근 제어일 뿐, 테이블 권한이 없으면 service_role도 42501로 거부된다.
+-- ------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated, service_role;
+
+-- 서버(관리자 클라이언트): 전체 권한 (테이블당 한 문장씩)
+grant all on public.deartintsanta_users to service_role;
+grant all on public.deartintsanta_posts to service_role;
+grant all on public.deartintsanta_related_products to service_role;
+grant all on public.deartintsanta_content_api_configs to service_role;
+
+-- 로그인 사용자: RLS 정책 범위 안에서 사용
+grant select, update on public.deartintsanta_users to authenticated;
+grant select, insert, update, delete on public.deartintsanta_posts to authenticated;
+grant select, insert, update, delete on public.deartintsanta_related_products to authenticated;
+grant select, insert, update, delete on public.deartintsanta_content_api_configs to authenticated;
+
+-- 비로그인: 공개된 게시글 조회만 (RLS: status = 'published')
+grant select on public.deartintsanta_posts to anon;
+
+-- PostgREST 스키마 캐시 갱신
+notify pgrst, 'reload schema';

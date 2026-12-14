@@ -79,7 +79,8 @@ export function middleware(request: NextRequest) {
   }
 
   // 이미 로그인된 상태에서 /sign/in 접속 → /users로 이동
-  if (pathname === '/sign/in' && isAuthenticated) {
+  // GET만 대상: 서버 액션(POST)을 리다이렉트하면 Next가 다른 라우트로 포워딩하다 실패한다.
+  if (pathname === '/sign/in' && isAuthenticated && request.method === 'GET') {
     const response = NextResponse.redirect(new URL('/users', request.url));
     refreshSession(response);
     return response;
